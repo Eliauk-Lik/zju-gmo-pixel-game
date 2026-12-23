@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>紫金港转基因大冒险 · 浙大《生物安全》科普小游戏</title>
+<style>
+  :root {
+    --bg-deep: #071426;
+    --bg-panel: #0f2544;
+    --bg-card: #153159;
+    --bg-light: #e8f3ff;
+    --cyan: #38bdf8;
+    --cyan-dim: #0284c7;
+    --gold: #fbbf24;
+    --gold-dark: #b45309;
+    --green: #22c55e;
+    --green-dark: #15803d;
+    --red: #f87171;
+    --red-dark: #b91c1c;
+    --text: #f0f9ff;
+    --muted: #93c5fd;
+    --border: #254b7a;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #040b16;
+    color: var(--text);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace, sans-serif;
+    overflow: hidden;
+  }
+
+  /* 居中掌机容器 */
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    height: 100dvh;
+    margin: 0 auto;
+    background: var(--bg-deep);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-left: 3px solid #163258;
+    border-right: 3px solid #163258;
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.16);
+  }
+
+  /* 像素风格边框工具类 */
+  .px-box {
+    border: 3px solid var(--cyan);
+    box-shadow: 0 4px 0 #040b16, inset 0 2px 0 rgba(255,255,255,0.12);
+  }
+
+  .px-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--cyan-dim);
+    border: 3px solid #7dd3fc;
+    box-shadow: 0 4px 0 #075985;
+    cursor: pointer;
+    transition: transform 0.06s, box-shadow 0.06s;
+    text-decoration: none;
+  }
+  .px-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #075985;
+  }
+  .px-btn.gold {
+    background: #d97706;
+    border-color: #fde68a;
+    box-shadow: 0 4px 0 #78350f;
+  }
+  .px-btn.gold:active { box-shadow: 0 1px 0 #78350f; }
+  .px-btn.green {
+    background: #16a34a;
+    border-color: #86efac;
+    box-shadow: 0 4px 0 #14532d;
+  }
+  .px-btn.green:active { box-shadow: 0 1px 0 #14532d; }
+  .px-btn.red {
+    background: #dc2626;
+    border-color: #fca5a5;
+    box-shadow: 0 4px 0 #7f1d1d;
+  }
+  .px-btn.red:active { box-shadow: 0 1px 0 #7f1d1d; }
+  .px-btn.ghost {
+    background: #10243e;
+    border-color: #3b6998;
+    box-shadow: 0 3px 0 #06101f;
+    color: #cbd5e1;
+  }
+  .px-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* 顶部 HUD */
+  .hud-top {
+    padding: 10px 12px 8px;
+    background: linear-gradient(180deg, #0b1f3b 0%, #09182e 100%);
+    border-bottom: 3px solid #1e3f6e;
+    flex-shrink: 0;
+  }
+  .hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .game-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .game-title h1 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #0284c7;
+  }
+  .game-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .hud-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    background: #132c4f;
+    border: 2px solid #38bdf8;
+    color: #e0f2fe;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 0 #040b16;
+  }
+  .icon-btn:active { transform: translateY(2px); box-shadow: none; }
+
+  /* 徽章进度条 */
+  .badge-bar {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #061121;
+    border: 2px solid #1d4170;
+    padding: 5px 8px;
+  }
+  .badge-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .badge-slots {
+    display: flex;
+    gap: 6px;
+  }
+  .badge-slot {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #2b4e7c;
+    background: #0c1d36;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: #365780;
+    transition: all 0.25s;
+  }
+  .badge-slot.earned {
+    border-color: var(--gold);
+    background: #422006;
+    color: var(--gold);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+    animation: popBadge 0.4s ease;
+  }
+  @keyframes popBadge {
+    0% { transform: scale(0.5); }
+    65% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  /* 地图画布区 */
+  .map-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 210px;
+    background: #0a2038;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 3px solid #1e3f6e;
+  }
+  #mapCanvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: pointer;
+    display: block;
+  }
+  .map-hint-pill {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(7, 20, 38, 0.86);
+    border: 2px solid var(--cyan);
+    padding: 3px 10px;
+    font-size: 11px;
+    color: #e0f2fe;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* 底部 RPG 对话框 + 快捷地标导航 */
+  .bottom-dock {
+    flex-shrink: 0;
+    background: #0a1b33;
+    padding: 10px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rpg-dialog {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #0f2747;
+    border: 3px solid #38bdf8;
+    padding: 8px 10px;
+    min-height: 58px;
+  }
+  .avatar-box {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #071426;
+    border: 2px solid #7dd3fc;
+    display: grid;
+    place-items: center;
+  }
+  .avatar-box canvas {
+    width: 36px;
+    height: 36px;
+    image-rendering: pixelated;
+  }
+  .dialog-text {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #e0f2fe;
+  }
+  .dialog-text strong {
+    color: var(--gold);
+  }
+
+  /* 5 地标快捷按钮网格 */
+  .quest-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+  .quest-btn {
+    background: #102848;
+    border: 2px solid #2b5587;
+    padding: 6px 2px;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #050f1e;
+    position: relative;
+  }
+  .quest-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #050f1e; }
+  .quest-btn .q-ico { font-size: 15px; line-height: 1; }
+  .quest-btn .q-name {
+    font-size: 10px;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .quest-btn.done {
+    border-color: var(--green);
+    background: #0c3122;
+    color: #bbf7d0;
+  }
+  .quest-btn.done::after {
+    content: "✓";
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    background: var(--green);
+    color: #052e16;
+    font-size: 10px;
+    font-weight: 900;
+    width: 15px;
+    height: 15px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #dcfce7;
+  }
+  .quest-btn.active {
+    border-color: var(--gold);
+    background: #2b230b;
+    color: #fef08a;
+  }
+
+  .cert-banner {
+    display: none;
+    width: 100%;
+  }
+  .cert-banner.show {
+    display: flex;
+  }
+
+  /* 关卡 Modal */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 11, 22, 0.92);
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    padding: 10px;
+    overflow-y: auto;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-card {
+    background: #0d213d;
+    border: 3px solid var(--cyan);
+    box-shadow: 0 6px 0 #030912;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: auto 0;
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #08172b;
+    border-bottom: 3px solid #1e4370;
+  }
+  .modal-head h2 {
+    font-size: 15px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+  .modal-head .tag {
+    font-size: 11px;
+    color: var(--cyan);
+    margin-top: 2px;
+  }
+  .modal-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+
+  /* 关卡内通用组件 */
+  .scene-canvas-wrap {
+    background: #061224;
+    border: 2px solid #264d7d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px;
+  }
+  .scene-canvas-wrap canvas {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    image-rendering: pixelated;
+    display: block;
+  }
+
+  .info-panel {
+    background: #122d52;
+    border-left: 4px solid var(--cyan);
+    padding: 9px 11px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e0f2fe;
+  }
+  .info-panel.ok {
+    background: #0d3321;
+    border-left-color: var(--green);
+    color: #dcfce7;
+  }
+  .info-panel.err {
+    background: #3b1318;
+    border-left-color: var(--red);
+    color: #fee2e2;
+  }
+  .info-panel.gold {
+    background: #332508;
+    border-left-color: var(--gold);
+    color: #fef3c7;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-row > * {
+    flex: 1 1 0;
+  }
+
+  /* 关卡 1 商品卡片 */
+  .shelf-item {
+    background: #08182e;
+    border: 2px solid #2b5485;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .shelf-item canvas {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+    background: #0f2847;
+    border: 2px solid #38bdf8;
+  }
+  .shelf-label-quote {
+    margin-top: 4px;
+    padding: 5px 8px;
+    background: #fef9c3;
+    color: #1e293b;
+    font-size: 12px;
+    font-weight: 700;
+    border: 2px dashed #ca8a04;
+    line-height: 1.4;
+  }
+
+  /* 关卡 3 五阶段排序 */
+  .stage-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .stage-slot {
+    background: #071528;
+    border: 2px dashed #2e5685;
+    padding: 6px 2px;
+    text-align: center;
+    font-size: 10.5px;
+    min-height: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #64748b;
+  }
+  .stage-slot.filled {
+    border-style: solid;
+    border-color: var(--green);
+    background: #0c3322;
+    color: #bbf7d0;
+    font-weight: 700;
+  }
+  .stage-pool {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stage-chip {
+    background: #143259;
+    border: 2px solid #60a5fa;
+    padding: 9px 8px;
+    color: #f0f9ff;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #071528;
+  }
+  .stage-chip:active { transform: translateY(2px); }
+  .stage-chip.used {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .stage-chip.shake {
+    animation: shake 0.35s;
+    border-color: var(--red);
+    background: #451219;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* 关卡 4 开关 */
+  .toggle-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .toggle-card {
+    background: #091a32;
+    border: 2px solid #264f82;
+    padding: 8px;
+  }
+  .toggle-card .t-title {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  /* 关卡 5 九宫格选物 */
+  .crop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .crop-card {
+    background: #0a1d37;
+    border: 2px solid #2b5485;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .crop-card canvas {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+  }
+  .crop-card.selected {
+    border-color: var(--gold);
+    background: #2f2308;
+    color: #fef08a;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
+  }
+
+  /* 欢迎遮罩 */
+  .splash-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, #0e2e5c 0%, #061224 72%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+    text-align: center;
+    gap: 14px;
+  }
+  .splash-overlay.hidden { display: none; }
+  .splash-canvas {
+    width: 144px;
+    height: 112px;
+    image-rendering: pixelated;
+  }
+  .splash-title {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 3px 3px 0 #0284c7;
+  }
+  .splash-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 320px;
+  }
+  .splash-meta {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 6px;
+  }
+
+  /* 证书画布预览 */
+  .cert-preview {
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto;
+    border: 3px solid var(--gold);
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- 启动画面 -->
+  <div id="splash" class="splash-overlay">
+    <canvas id="splashCanvas" class="splash-canvas" width="72" height="56"></canvas>
+    <div class="splash-title">紫金港转基因大冒险</div>
+    <div class="splash-sub">
+      化身<strong>像素蓝蝴蝶</strong>与<strong>白眼果蝇</strong>小跟班，<br>
+      飞越浙大紫金港 5 大地标，解锁超市标签、Bt 快检、<br>
+      五阶段监管与非靶标生态真相！
+    </div>
+    <button id="btnStart" class="px-btn gold" style="font-size:16px; padding:12px 28px;">
+      ▶ 开始探索紫金港
+    </button>
+    <div class="splash-meta">浙江大学《生物安全》120 讨论班 · 第 5 组（白眼果蝇）</div>
+  </div>
+
+  <!-- 顶部 HUD -->
+  <header class="hud-top">
+    <div class="hud-row">
+      <div class="game-title">
+        <div>
+          <h1>紫金港转基因大冒险</h1>
+          <div class="game-sub">浙大《生物安全》像素科普 RPG</div>
+        </div>
+      </div>
+      <div class="hud-actions">
+        <button id="btnSound" class="icon-btn" title="音效开关">🔊</button>
+        <button id="btnReset" class="icon-btn" title="重新开始">↺</button>
+      </div>
+    </div>
+    <div class="badge-bar">
+      <span class="badge-label">安全徽章 <span id="badgeCount">0</span>/5</span>
+      <div class="badge-slots" id="badgeSlots">
+        <div class="badge-slot" data-id="0" title="标签明眼">🛒</div>
+        <div class="badge-slot" data-id="1" title="Bt快检">🧪</div>
+        <div class="badge-slot" data-id="2" title="五阶监管">🌾</div>
+        <div class="badge-slot" data-id="3" title="蓝蝶生态">🦋</div>
+        <div class="badge-slot" data-id="4" title="权威名录">📜</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 像素紫金港地图 -->
+  <main class="map-stage">
+    <canvas id="mapCanvas" width="320" height="230"></canvas>
+    <div class="map-hint-pill" id="mapHint">点击地图地标或下方按钮起飞探索</div>
+  </main>
+
+  <!-- 底部 RPG 对话栏 + 5 站快捷导航 -->
+  <footer class="bottom-dock">
+    <div class="rpg-dialog">
+      <div class="avatar-box">
+        <canvas id="avatarCanvas" width="18" height="18"></canvas>
+      </div>
+      <div class="dialog-text" id="dialogText">
+        欢迎来到<strong>紫金港像素校区</strong>！点击任意闪烁地标，集齐 5 枚徽章领取生物安全认证卡。
+      </div>
+    </div>
+    <div class="quest-grid" id="questGrid"></div>
+    <button id="btnOpenCert" class="px-btn gold cert-banner">
+      🏆 已集齐 5 枚徽章！点击领取「紫金港生物安全认证卡」
+    </button>
+  </footer>
+
+  <!-- 关卡互动 Modal -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">关卡标题</h2>
+          <div class="tag" id="modalSub">地标副标题</div>
+        </div>
+        <button id="btnCloseModal" class="icon-btn" title="返回地图">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // =========================================================================
+  // 1. 8-bit 复古音效引擎（纯 Web Audio API，无外部文件）
+  // =========================================================================
+  let audioCtx = null;
+  let soundOn = true;
+
+  function ensureAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playTone(freq, dur = 0.08, type = 'square', vol = 0.06, delay = 0) {
+    if (!soundOn) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur);
+  }
+
+  const SFX = {
+    click: () => playTone(520, 0.05, 'square', 0.05),
+    fly: () => { playTone(380, 0.06, 'triangle', 0.05, 0); playTone(540, 0.07, 'triangle', 0.05, 0.06); },
+    ok: () => { playTone(523, 0.08, 'square', 0.06, 0); playTone(659, 0.08, 'square', 0.06, 0.08); playTone(784, 0.14, 'square', 0.06, 0.16); },
+    err: () => { playTone(210, 0.12, 'sawtooth', 0.06, 0); playTone(165, 0.16, 'sawtooth', 0.06, 0.11); },
+    win: () => {
+      [523, 659, 784, 1046, 784, 1046].forEach((f, i) => {
+        playTone(f, i === 5 ? 0.28 : 0.09, 'square', 0.065, i * 0.095);
+      });
+    }
+  };
+
+  // =========================================================================
+  // 2. 游戏全局状态与紫金港 5 大地标定义
+  // =========================================================================
+  const STATIONS = [
+    {
+      id: 0,
+      shortName: '大食堂超市',
+      name: '紫金港大食堂 · 教育超市',
+      badge: '标签明眼',
+      icon: '🛒',
+      x: 238, y: 112,
+      color: '#f59e0b',
+      desc: '识别 3 件超市实拍常见标签，识破“非转基因”营销误区！'
+    },
+    {
+      id: 1,
+      shortName: '农生环楼',
+      name: '农生环实验楼 · 快检实验室',
+      badge: 'Bt快检',
+      icon: '🧪',
+      x: 108, y: 174,
+      color: '#38bdf8',
+      desc: '亲手滴加样本运行胶体金试纸条，揭秘 Bt 杀虫晶体蛋白原理。'
+    },
+    {
+      id: 2,
+      shortName: '大西区田',
+      name: '大西区试验田 · 隔离小试基地',
+      badge: '五阶监管',
+      icon: '🌾',
+      x: 56, y: 84,
+      color: '#22c55e',
+      desc: '按我国法定五阶段审批流程，护送转基因幼苗拿到安全证书。'
+    },
+    {
+      id: 3,
+      shortName: '启真湖畔',
+      name: '启真湖 · 校友林生态观测站',
+      badge: '蓝蝶生态',
+      icon: '🦋',
+      x: 162, y: 138,
+      color: '#60a5fa',
+      desc: '调节花粉浓度与作物品种，还原 1999 大斑蝶事件与 PNAS 真相。'
+    },
+    {
+      id: 4,
+      shortName: '图书馆',
+      name: '图书馆 · 东教终极认证厅',
+      badge: '权威名录',
+      icon: '📜',
+      x: 256, y: 48,
+      color: '#a78bfa',
+      desc: '精准勾出我国强制标识的全部 5 大类农作物，领取认证卡！'
+    }
+  ];
+
+  const state = {
+    completed: new Set(),
+    player: { x: 162, y: 94, tx: 162, ty: 94, moving: false, targetStation: null },
+    startTime: Date.now(),
+    finishSeconds: null,
+    tick: 0
+  };
+
+  // =========================================================================
+  // 3. 像素精灵绘制工具（纯 Canvas，手绘 8-bit 质感）
+  // =========================================================================
+  function drawPixelButterfly(ctx, cx, cy, scale = 1, wingFrame = 0) {
+    // 蓝蝴蝶 13x10 像素矩阵
+    const spread = wingFrame % 2 === 0;
+    const rows = spread ? [
+      '..BB.....BB..',
+      '.BCCB...BCCB.',
+      'BCCCCB.BCCCCB',
+      'BCCDCCKBCCDCB',
+      '.BCCC.K.CCCB.',
+      '..BB.CKC.BB..',
+      '.BCBB.K.BBCB.',
+      '.BCCB.K.BCCB.',
+      '..BB.....BB..'
+    ] : [
+      '....BB.BB....',
+      '...BCCKCCB...',
+      '..BCCCKCCCB..',
+      '..BCDCKCDCB..',
+      '...BCCKCCB...',
+      '....BCKCB....',
+      '...BCCKCCB...',
+      '....BB.BB....',
+      '.............'
+    ];
+    const pal = {
+      B: '#0284c7',
+      C: '#38bdf8',
+      D: '#e0f2fe',
+      K: '#08172b'
+    };
+    const w = rows[0].length;
+    const h = rows.length;
+    const ox = Math.round(cx - (w * scale) / 2);
+    const oy = Math.round(cy - (h * scale) / 2);
+    for (let r = 0; r < h; r++) {
+      for (let c = 0; c < w; c++) {
+        const ch = rows[r][c];
+        if (ch !== '.' && pal[ch]) {
+          ctx.fillStyle = pal[ch];
+          ctx.fillRect(ox + c * scale, oy + r * scale, scale, scale);
+        }
+      }
+    }
+  }
+
+  function drawPixelFly(ctx, cx, cy, scale = 1, frame = 0) {
+    // 迷你白眼果蝇跟班（呼应第 5 组“白眼果蝇”）
+    const dy = frame % 2 === 0 ? 0 : -1;
+    ctx.fillStyle = 'rgba(224,242,254,0.85)';
+    ctx.fillRect(cx - 3 * scale, cy - (2 + dy) * scale, 2 * scale, 2 * scale);
+    ctx.fillRect(cx + 1 * scale, cy - (2 + dy) * scale, 2 * scale, 2 * scale);
+    ctx.fillStyle = '#92400e';
+    ctx.fillRect(cx - 2 * scale, cy, 4 * scale, 2 * scale);
+    ctx.fillStyle = '#f8fafc'; // 白眼！
+    ctx.fillRect(cx + 2 * scale, cy, 1 * scale, 1 * scale);
+  }
+
+  function drawSplashArt() {
+    const c = document.getElementById('splashCanvas');
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, c.width, c.height);
+    // 水波倒影背景
+    ctx.fillStyle = '#0c274d';
+    ctx.fillRect(6, 40, 60, 12);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(14, 44, 44, 1);
+    ctx.fillRect(20, 47, 32, 1);
+    ctx.fillRect(26, 50, 20, 1);
+    // 像素 DNA 小粒子
+    ctx.fillStyle = '#7dd3fc';
+    [[12,12],[58,10],[60,26],[10,28],[36,5]].forEach(([x,y]) => ctx.fillRect(x, y, 2, 2));
+    drawPixelButterfly(ctx, 36, 22, 3, Math.floor(state.tick / 14));
+    drawPixelFly(ctx, 56, 31, 2, Math.floor(state.tick / 10));
+  }
+
+  function drawAvatar() {
+    const c = document.getElementById('avatarCanvas');
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 18, 18);
+    drawPixelButterfly(ctx, 9, 9, 1, Math.floor(state.tick / 16));
+  }
+
+  // =========================================================================
+  // 4. 像素紫金港地图渲染（320x230 逻辑分辨率）
+  // =========================================================================
+  const mapCanvas = document.getElementById('mapCanvas');
+  const mctx = mapCanvas.getContext('2d');
+  mctx.imageSmoothingEnabled = false;
+
+  function renderMap() {
+    const t = state.tick;
+    const W = 320, H = 230;
+
+    // 1) 草地基底（星露谷/宝可梦清新像素绿）
+    mctx.fillStyle = '#1e5b45';
+    mctx.fillRect(0, 0, W, H);
+    // 像素草地纹理块
+    mctx.fillStyle = '#246b50';
+    for (let y = 0; y < H; y += 16) {
+      for (let x = (y % 32 === 0 ? 0 : 8); x < W; x += 24) {
+        mctx.fillRect(x, y, 10, 6);
+      }
+    }
+
+    // 2) 大西区试验田（左上方块农田 + 4 亩隔离篱笆）
+    mctx.fillStyle = '#4a3520';
+    mctx.fillRect(16, 46, 78, 70);
+    for (let r = 0; r < 5; r++) {
+      mctx.fillStyle = '#6b4c2e';
+      mctx.fillRect(20, 52 + r * 12, 70, 7);
+      // 玉米/大豆像素幼苗
+      for (let c = 0; c < 8; c++) {
+        mctx.fillStyle = c % 2 === 0 ? '#4ade80' : '#facc15';
+        mctx.fillRect(24 + c * 8, 51 + r * 12 + ((t + c) % 40 < 20 ? 0 : 1), 3, 4);
+      }
+    }
+    // 隔离篱笆
+    mctx.strokeStyle = '#d6b485';
+    mctx.lineWidth = 2;
+    mctx.strokeRect(15, 45, 80, 72);
+
+    // 3) 启真湖 + 湖心岛（中南部水域）
+    mctx.fillStyle = '#0c4a6e';
+    mctx.fillRect(116, 114, 96, 62);
+    mctx.fillRect(130, 106, 68, 78);
+    mctx.fillStyle = '#0284c7';
+    mctx.fillRect(120, 118, 88, 54);
+    mctx.fillRect(134, 110, 60, 70);
+    // 动态像素水波
+    mctx.fillStyle = '#7dd3fc';
+    const waveShift = Math.floor(t / 18) % 6;
+    [[128,124],[182,126],[132,162],[176,158],[146,115]].forEach(([wx, wy], i) => {
+      mctx.fillRect(wx + ((i % 2 ? waveShift : -waveShift) >> 1), wy, 10, 2);
+    });
+    // 湖心岛
+    mctx.fillStyle = '#2e7d57';
+    mctx.fillRect(148, 130, 28, 22);
+    mctx.fillStyle = '#4ade80';
+    mctx.fillRect(152, 134, 20, 14);
+    // 小木桥连接校友林
+    mctx.fillStyle = '#b45309';
+    mctx.fillRect(158, 152, 8, 18);
+
+    // 4) 紫金港主干道（像素石板路连接 5 地标）
+    mctx.fillStyle = '#cbd5e1';
+    // 横向主路
+    mctx.fillRect(54, 94, 212, 10);
+    // 纵向连路
+    mctx.fillRect(104, 94, 10, 86); // 到农生环
+    mctx.fillRect(234, 48, 10, 76); // 到图书馆 & 大食堂
+    mctx.fillRect(52, 84, 10, 20);  // 到试验田
+    // 路沿阴影
+    mctx.fillStyle = '#94a3b8';
+    mctx.fillRect(54, 104, 212, 2);
+
+    // 5) 校园建筑像素绘制
+    // 5.1 农生环实验楼（西南）
+    mctx.fillStyle = '#1e3a5f';
+    mctx.fillRect(86, 162, 46, 30);
+    mctx.fillStyle = '#38bdf8';
+    for (let wx = 90; wx <= 122; wx += 8) {
+      mctx.fillRect(wx, 168, 5, 6);
+      mctx.fillRect(wx, 178, 5, 6);
+    }
+    mctx.fillStyle = '#e0f2fe';
+    mctx.fillRect(98, 158, 22, 4);
+
+    // 5.2 紫金港大食堂 · 教育超市（中东）
+    mctx.fillStyle = '#b45309';
+    mctx.fillRect(216, 100, 44, 10); // 红橙屋顶
+    mctx.fillStyle = '#f8fafc';
+    mctx.fillRect(220, 110, 36, 22);
+    mctx.fillStyle = '#f59e0b';
+    mctx.fillRect(224, 114, 28, 6); // 招牌条
+    mctx.fillStyle = '#334155';
+    mctx.fillRect(233, 122, 10, 10); // 门
+
+    // 5.3 图书馆 · 东教（东北）
+    mctx.fillStyle = '#1e293b';
+    mctx.fillRect(236, 26, 46, 30);
+    mctx.fillStyle = '#6366f1';
+    mctx.fillRect(234, 22, 50, 6);
+    mctx.fillStyle = '#fef08a';
+    for (let wx = 240; wx <= 272; wx += 8) {
+      mctx.fillRect(wx, 32, 5, 7);
+      mctx.fillRect(wx, 43, 5, 7);
+    }
+
+    // 6) 像素树木点缀（校友林与校园绿化）
+    const trees = [
+      [18,142],[32,152],[26,184],[60,188],[186,192],[204,186],
+      [284,142],[292,164],[278,186],[132,58],[156,52],[184,60],[112,42]
+    ];
+    trees.forEach(([tx, ty]) => {
+      mctx.fillStyle = '#5c3a21';
+      mctx.fillRect(tx + 3, ty + 7, 3, 5);
+      mctx.fillStyle = '#14532d';
+      mctx.fillRect(tx, ty + 2, 9, 6);
+      mctx.fillStyle = '#22c55e';
+      mctx.fillRect(tx + 1, ty, 7, 5);
+    });
+
+    // 7) 5 个地标任务标记 + 标签
+    STATIONS.forEach((st) => {
+      const done = state.completed.has(st.id);
+      const bob = Math.round(Math.sin(t * 0.1 + st.id) * 2);
+
+      // 地面光圈
+      mctx.fillStyle = done ? 'rgba(34,197,94,0.35)' : 'rgba(251,191,36,0.35)';
+      mctx.fillRect(st.x - 10, st.y + 4, 20, 6);
+
+      // 悬浮像素任务框
+      const bx = st.x - 8;
+      const by = st.y - 20 + bob;
+      mctx.fillStyle = '#040b16';
+      mctx.fillRect(bx - 1, by - 1, 18, 16);
+      mctx.fillStyle = done ? '#16a34a' : '#d97706';
+      mctx.fillRect(bx, by, 16, 14);
+      mctx.fillStyle = '#fff';
+      mctx.font = 'bold 11px monospace';
+      mctx.textAlign = 'center';
+      mctx.fillText(done ? '✓' : '!', st.x, by + 11);
+
+      // 地标短标签
+      mctx.font = 'bold 9px "Microsoft YaHei", sans-serif';
+      const labelW = st.shortName.length * 9 + 8;
+      const lx = Math.max(4, Math.min(W - labelW - 4, st.x - labelW / 2));
+      const ly = st.y + 11;
+      mctx.fillStyle = 'rgba(7, 20, 38, 0.88)';
+      mctx.fillRect(lx, ly, labelW, 13);
+      mctx.strokeStyle = done ? '#22c55e' : '#38bdf8';
+      mctx.lineWidth = 1;
+      mctx.strokeRect(lx + 0.5, ly + 0.5, labelW - 1, 12);
+      mctx.fillStyle = done ? '#bbf7d0' : '#f0f9ff';
+      mctx.textAlign = 'center';
+      mctx.fillText(st.shortName, lx + labelW / 2, ly + 10);
+    });
+
+    // 8) 主角（像素蓝蝴蝶 + 白眼果蝇小跟班）移动更新与绘制
+    const p = state.player;
+    if (p.moving) {
+      const dx = p.tx - p.x;
+      const dy = p.ty - p.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 3.2) {
+        p.x = p.tx;
+        p.y = p.ty;
+        p.moving = false;
+        const target = p.targetStation;
+        p.targetStation = null;
+        if (target !== null) {
+          openStationModal(target);
+        }
+      } else {
+        p.x += (dx / dist) * 3.1;
+        p.y += (dy / dist) * 3.1;
+      }
+    }
+
+    const hoverY = Math.round(Math.sin(t * 0.16) * 2);
+    // 主角阴影
+    mctx.fillStyle = 'rgba(0,0,0,0.35)';
+    mctx.fillRect(Math.round(p.x) - 6, Math.round(p.y) + 6, 12, 3);
+    // 蓝蝴蝶
+    drawPixelButterfly(mctx, Math.round(p.x), Math.round(p.y) - 4 + hoverY, 1.5, Math.floor(t / 7));
+    // 白眼果蝇跟班
+    drawPixelFly(mctx, Math.round(p.x) + 13, Math.round(p.y) - 10 - hoverY, 1, Math.floor(t / 6));
+  }
+
+  function flyToStation(stationId) {
+    const st = STATIONS[stationId];
+    if (!st) return;
+    SFX.fly();
+    state.player.tx = st.x;
+    state.player.ty = st.y;
+    state.player.moving = true;
+    state.player.targetStation = stationId;
+    setDialog(`正在飞往<strong>${st.name}</strong>：${st.desc}`);
+    updateQuestButtons(stationId);
+  }
+
+  // 点击地图画布命中地标
+  mapCanvas.addEventListener('click', (e) => {
+    const rect = mapCanvas.getBoundingClientRect();
+    // 计算 object-fit: contain 下的实际坐标映射
+    const aspect = mapCanvas.width / mapCanvas.height;
+    const rAspect = rect.width / rect.height;
+    let drawW = rect.width, drawH = rect.height, offX = 0, offY = 0;
+    if (rAspect > aspect) {
+      drawW = rect.height * aspect;
+      offX = (rect.width - drawW) / 2;
+    } else {
+      drawH = rect.width / aspect;
+      offY = (rect.height - drawH) / 2;
+    }
+    const mx = ((e.clientX - rect.left - offX) / drawW) * mapCanvas.width;
+    const my = ((e.clientY - rect.top - offY) / drawH) * mapCanvas.height;
+
+    let best = null, bestD = 36;
+    STATIONS.forEach((st) => {
+      const d = Math.hypot(mx - st.x, my - st.y);
+      if (d < bestD) { bestD = d; best = st.id; }
+    });
+    if (best !== null) {
+      flyToStation(best);
+    }
+  });
+
+  // =========================================================================
+  // 5. HUD 与快捷任务栏更新
+  // =========================================================================
+  function setDialog(html) {
+    document.getElementById('dialogText').innerHTML = html;
+  }
+
+  function updateHUD() {
+    document.getElementById('badgeCount').textContent = state.completed.size;
+    document.querySelectorAll('.badge-slot').forEach((el) => {
+      const id = Number(el.dataset.id);
+      el.classList.toggle('earned', state.completed.has(id));
+    });
+    updateQuestButtons();
+    const certBtn = document.getElementById('btnOpenCert');
+    if (state.completed.size === STATIONS.length) {
+      if (state.finishSeconds === null) {
+        state.finishSeconds = Math.max(5, Math.round((Date.now() - state.startTime) / 1000));
+      }
+      certBtn.classList.add('show');
+      document.getElementById('mapHint').textContent = '🎉 5 大地标全部通关！点击底部按钮领取认证卡';
+    } else {
+      certBtn.classList.remove('show');
+      document.getElementById('mapHint').textContent = `还差 ${5 - state.completed.size} 枚徽章 · 点击地标起飞探索`;
+    }
+  }
+
+  function updateQuestButtons(activeId = -1) {
+    const grid = document.getElementById('questGrid');
+    grid.innerHTML = '';
+    STATIONS.forEach((st) => {
+      const btn = document.createElement('button');
+      btn.className = 'quest-btn';
+      if (state.completed.has(st.id)) btn.classList.add('done');
+      if (st.id === activeId) btn.classList.add('active');
+      btn.innerHTML = `<span class="q-ico">${st.icon}</span><span class="q-name">${st.shortName}</span>`;
+      btn.addEventListener('click', () => flyToStation(st.id));
+      grid.appendChild(btn);
+    });
+  }
+
+  function markStationComplete(stationId, msg) {
+    const isNew = !state.completed.has(stationId);
+    state.completed.add(stationId);
+    updateHUD();
+    if (isNew) {
+      SFX.ok();
+    }
+    setDialog(msg);
+  }
+
+  // =========================================================================
+  // 6. Modal 控制器与 5 大专属像素关卡
+  // =========================================================================
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSub = document.getElementById('modalSub');
+  const modalBody = document.getElementById('modalBody');
+  let activeModalCleanup = null;
+
+  function closeModal() {
+    if (activeModalCleanup) {
+      activeModalCleanup();
+      activeModalCleanup = null;
+    }
+    modalBackdrop.classList.remove('open');
+    SFX.click();
+    if (state.completed.size === STATIONS.length && !state.certShownOnce) {
+      state.certShownOnce = true;
+      setTimeout(openCertificateModal, 280);
+    }
+  }
+
+  document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+
+  function openStationModal(id) {
+    const st = STATIONS[id];
+    modalTitle.textContent = `${st.icon} ${st.name}`;
+    modalSub.textContent = `关卡 0${id + 1} · 奖励【${st.badge}徽章】`;
+    modalBody.innerHTML = '';
+    modalBackdrop.classList.add('open');
+
+    if (id === 0) buildLevel1Supermarket();
+    else if (id === 1) buildLevel2BtStrip();
+    else if (id === 2) buildLevel3FiveStages();
+    else if (id === 3) buildLevel4ButterflyEco();
+    else if (id === 4) buildLevel5CatalogQuiz();
+  }
+
+  // -------------------------------------------------------------------------
+  // 关卡 1：大食堂·教育超市 —— 真假标签找茬
+  // -------------------------------------------------------------------------
+  function drawProductIcon(canvas, kind) {
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 28, 28);
+    if (kind === 'cherry_tomato') {
+      // 像素圣女果盒
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(4, 12, 20, 12);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(6, 14, 16, 8);
+      [[9,17],[14,15],[18,18],[12,19]].forEach(([x,y]) => {
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(x, y, 4, 4);
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(x + 1, y - 1, 2, 1);
+      });
+    } else if (kind === 'soy_oil') {
+      // 像素大豆油桶
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(10, 3, 8, 3);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(7, 6, 14, 19);
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(9, 8, 4, 14);
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(8, 12, 12, 7);
+    } else if (kind === 'corn') {
+      // 像素甜玉米棒
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(6, 14, 16, 10);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(10, 4, 8, 16);
+      ctx.fillStyle = '#eab308';
+      for (let y = 6; y < 18; y += 3) {
+        ctx.fillRect(11, y, 2, 2);
+        ctx.fillRect(15, y + 1, 2, 2);
+      }
+    }
+  }
+
+  function buildLevel1Supermarket() {
+    const items = [
+      {
+        kind: 'cherry_tomato',
+        name: '盒装圣女果',
+        label: '“纯天然非转基因圣女果，不含基因更健康！”',
+        answer: 'bad',
+        explain: '判断正确！圣女果是传统杂交选育品种，国内并无转基因圣女果上市，标“非转基因”属于违规营销。'
+      },
+      {
+        kind: 'soy_oil',
+        name: '精炼压榨大豆油',
+        label: '“加工原料为转基因大豆，但本产品中已不再含有转基因成分。”',
+        answer: 'ok',
+        explain: '判断正确！这是国家《农业转基因生物标识管理办法》标准规范标法，且精炼大豆油几乎不含外源蛋白。'
+      },
+      {
+        kind: 'corn',
+        name: '真空甜玉米棒',
+        label: '“拒绝转基因！标有转基因字样的食品都不安全！”',
+        answer: 'bad',
+        explain: '判断正确！核心金句：「标识 ≠ 安不安全，只保障消费者的知情权与选择权」。合法上市产品均通过严格安全评价。'
+      }
+    ];
+
+    let idx = 0;
+    let answered = false;
+
+    function renderItem() {
+      const it = items[idx];
+      answered = false;
+      modalBody.innerHTML = `
+        <div class="info-panel">
+          货架巡检进度：<strong>${idx + 1} / ${items.length}</strong>。请检查包装标签是否<strong>符合国家规范且无误导</strong>：
+        </div>
+        <div class="shelf-item">
+          <canvas id="prodCanvas" width="28" height="28"></canvas>
+          <div style="flex:1">
+            <div style="font-weight:800; color:#fde68a; font-size:14px;">${it.name}</div>
+            <div class="shelf-label-quote">${it.label}</div>
+          </div>
+        </div>
+        <div class="btn-row" id="l1Btns">
+          <button class="px-btn green" data-pick="ok">✓ 合规规范标识</button>
+          <button class="px-btn red" data-pick="bad">✕ 误区 / 违规营销</button>
+        </div>
+        <div id="l1Feedback"></div>
+      `;
+      drawProductIcon(document.getElementById('prodCanvas'), it.kind);
+
+      document.querySelectorAll('#l1Btns button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          const pick = btn.dataset.pick;
+          const fb = document.getElementById('l1Feedback');
+          if (pick === it.answer) {
+            answered = true;
+            SFX.ok();
+            fb.innerHTML = `
+              <div class="info-panel ok">${it.explain}</div>
+              <div style="margin-top:8px;">
+                <button id="l1Next" class="px-btn gold" style="width:100%;">
+                  ${idx < items.length - 1 ? '检查下一件商品 →' : '🏅 领取【标签明眼徽章】'}
+                </button>
+              </div>
+            `;
+            document.getElementById('l1Next').addEventListener('click', () => {
+              if (idx < items.length - 1) {
+                idx++;
+                SFX.click();
+                renderItem();
+              } else {
+                markStationComplete(0, '获得<strong>【标签明眼徽章】</strong>！记住：标识 ≠ 安不安全，只保障知情权与选择权。');
+                closeModal();
+              }
+            });
+          } else {
+            SFX.err();
+            fb.innerHTML = `<div class="info-panel err">再仔细看看标签文案！想想：圣女果是不是转基因？精炼大豆油的法定规范标法怎么写？</div>`;
+          }
+        });
+      });
+    }
+    renderItem();
+  }
+
+  // -------------------------------------------------------------------------
+  // 关卡 2：农生环实验楼 —— Bt 蛋白试纸条快检
+  // -------------------------------------------------------------------------
+  function buildLevel2BtStrip() {
+    modalBody.innerHTML = `
+      <div class="info-panel">
+        复用 12-10 课堂水稻快检实验！点击下方滴管向胶体金试纸条加样，观察 <strong>C 线（质控）</strong>与 <strong>T 线（Cry1Ab 蛋白）</strong>显色。
+      </div>
+      <div class="scene-canvas-wrap">
+        <canvas id="stripCanvas" width="240" height="92"></canvas>
+      </div>
+      <div id="l2Controls" class="btn-row">
+        <button id="btnDropSample" class="px-btn gold">💧 滴加待测抗虫水稻提取液</button>
+      </div>
+      <div id="l2Quiz"></div>
+    `;
+
+    const c = document.getElementById('stripCanvas');
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    let progress = 0; // 0..100
+    let running = false;
+    let rafId = null;
+
+    function drawStrip() {
+      ctx.fillStyle = '#07172b';
+      ctx.fillRect(0, 0, 240, 92);
+
+      // 试纸条白色外壳
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(18, 28, 204, 34);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(18, 60, 204, 3);
+
+      // 加样孔 S
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(30, 36, 20, 18);
+      ctx.fillStyle = progress > 0 ? '#be123c' : '#64748b';
+      ctx.fillRect(33, 39, 14, 12);
+
+      // 层析观察窗
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(72, 34, 126, 22);
+      ctx.strokeStyle = '#64748b';
+      ctx.strokeRect(72.5, 34.5, 125, 21);
+
+      // 液体层析爬升动画
+      if (progress > 0) {
+        const w = Math.floor((progress / 100) * 124);
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
+        ctx.fillRect(73, 35, w, 20);
+      }
+
+      // T 线（约 42% 处显色）
+      if (progress >= 42) {
+        const alpha = Math.min(1, (progress - 42) / 22);
+        ctx.fillStyle = `rgba(225, 29, 72, ${alpha})`;
+        ctx.fillRect(106, 35, 6, 20);
+      }
+      // C 线（约 76% 处显色）
+      if (progress >= 76) {
+        const alpha = Math.min(1, (progress - 76) / 18);
+        ctx.fillStyle = `rgba(225, 29, 72, ${alpha})`;
+        ctx.fillRect(166, 35, 6, 20);
+      }
+
+      // 标注文字
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('S 加样', 40, 20);
+      ctx.fillText('T 检测', 109, 20);
+      ctx.fillText('C 质控', 169, 20);
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText(
+        progress === 0 ? '等待加样...' : progress < 100 ? `胶体金免疫层析中 ${progress}%` : '层析完成：T 线与 C 线均显色！',
+        120, 82
+      );
+    }
+
+    function loop() {
+      if (running && progress < 100) {
+        progress += 2;
+        if (progress >= 100) {
+          progress = 100;
+          running = false;
+          SFX.ok();
+          const dropBtn = document.getElementById('btnDropSample');
+          if (dropBtn) dropBtn.textContent = '✓ 层析完成（C 线 + T 线双红线）';
+          showResultQuestion();
+        }
+      }
+      drawStrip();
+      rafId = requestAnimationFrame(loop);
+    }
+    loop();
+    activeModalCleanup = () => cancelAnimationFrame(rafId);
+
+    document.getElementById('btnDropSample').addEventListener('click', () => {
+      if (running || progress >= 100) return;
+      SFX.click();
+      running = true;
+      document.getElementById('btnDropSample').disabled = true;
+      document.getElementById('btnDropSample').textContent = '⏳ 层析跑带中...';
+    });
+
+    function showResultQuestion() {
+      const qz = document.getElementById('l2Quiz');
+      qz.innerHTML = `
+        <div class="info-panel gold">
+          <strong>步骤 2：</strong>观察到 <strong>C 线 + T 线双红线</strong>，说明样本检出 <strong>Bt 杀虫晶体蛋白（Cry1Ab）</strong>。<br>
+          请问：为什么 Bt 杀虫晶体蛋白只消灭害虫，对人体却安全？
+        </div>
+        <div style="display:flex; flex-direction:column; gap:7px;" id="l2Opts">
+          <button class="px-btn ghost" data-ok="1" style="text-align:left; justify-content:flex-start;">
+            A. 仅在害虫碱性肠道与特异受体结合起效；人胃强酸直接消化为氨基酸
+          </button>
+          <button class="px-btn ghost" data-ok="0" style="text-align:left; justify-content:flex-start;">
+            B. 人类体温过高，导致蛋白直接挥发
+          </button>
+          <button class="px-btn ghost" data-ok="0" style="text-align:left; justify-content:flex-start;">
+            C. 它只留在作物根部，不会进入叶片
+          </button>
+        </div>
+        <div id="l2Fb"></div>
+      `;
+      document.querySelectorAll('#l2Opts button').forEach((b) => {
+        b.addEventListener('click', () => {
+          const fb = document.getElementById('l2Fb');
+          if (b.dataset.ok === '1') {
+            SFX.ok();
+            fb.innerHTML = `
+              <div class="info-panel ok">完全正确！使用科学中性表述“Bt 杀虫晶体蛋白”：人体无对应受体且胃液呈强酸性，会被正常消化吸收。</div>
+              <button id="l2Done" class="px-btn gold" style="width:100%; margin-top:8px;">🏅 领取【Bt快检徽章】</button>
+            `;
+            document.getElementById('l2Done').addEventListener('click', () => {
+              markStationComplete(1, '获得<strong>【Bt快检徽章】</strong>！胶体金试纸条 5 分钟即可快速定性检测 Cry1Ab 蛋白。');
+              closeModal();
+            });
+          } else {
+            SFX.err();
+            fb.innerHTML = `<div class="info-panel err">不对哦！回忆一下害虫肠道和人体胃液的酸碱性差异与受体特异性。</div>`;
+          }
+        });
+      });
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 关卡 3：大西区试验田 —— 国家五阶段法定监管顺序闯关
+  // -------------------------------------------------------------------------
+  function buildLevel3FiveStages() {
+    const correctOrder = [
+      { code: '01', name: '实验研究', sub: '实验室分子与载体评估' },
+      { code: '02', name: '中间试验', sub: '田间隔离小试（≤4 亩）' },
+      { code: '03', name: '环境释放', sub: '中等规模生态监测' },
+      { code: '04', name: '生产性试验', sub: '大田真实种植验证' },
+      { code: '05', name: '安全证书', sub: '国家评审通过准入' }
+    ];
+    // 固定打乱顺序（保证有挑战且不随机撞原序）
+    const shuffled = [correctOrder[2], correctOrder[0], correctOrder[4], correctOrder[1], correctOrder[3]];
+    let step = 0;
+
+    modalBody.innerHTML = `
+      <div class="info-panel">
+        我国对转基因生物实行全球最严苛的<strong>五阶段法定审批</strong>。请按先后顺序依次点击下方卡片，护送幼苗通关！
+      </div>
+      <div class="stage-track" id="stageTrack">
+        ${correctOrder.map((_, i) => `<div class="stage-slot" id="slot-${i}">第 ${i + 1} 关<br>待解锁</div>`).join('')}
+      </div>
+      <div class="stage-pool" id="stagePool">
+        ${shuffled.map((item) => `
+          <div class="stage-chip" data-code="${item.code}">
+            <div>${item.name}</div>
+            <div style="font-size:10.5px; color:#93c5fd; font-weight:400; margin-top:2px;">${item.sub}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div id="l3Fb"></div>
+    `;
+
+    document.querySelectorAll('#stagePool .stage-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const code = chip.dataset.code;
+        const expected = correctOrder[step];
+        const fb = document.getElementById('l3Fb');
+        if (code === expected.code) {
+          SFX.ok();
+          chip.classList.add('used');
+          const slot = document.getElementById(`slot-${step}`);
+          slot.classList.add('filled');
+          slot.innerHTML = `${expected.code}<br>${expected.name}`;
+          step++;
+          if (step === correctOrder.length) {
+            fb.innerHTML = `
+              <div class="info-panel ok">🎉 五道法定关卡全部通过！已盖下【农业转基因生物安全证书】金色大章。</div>
+              <button id="l3Done" class="px-btn gold" style="width:100%; margin-top:8px;">🏅 领取【五阶监管徽章】</button>
+            `;
+            document.getElementById('l3Done').addEventListener('click', () => {
+              markStationComplete(2, '获得<strong>【五阶监管徽章】</strong>！从实验研究到安全证书，每一步都有严格田间隔离与评审兜底。');
+              closeModal();
+            });
+          } else {
+            fb.innerHTML = `<div class="info-panel">已通过 <strong>${expected.name}</strong>（${expected.sub}），请选择第 ${step + 1} 阶段！</div>`;
+          }
+        } else {
+          SFX.err();
+          chip.classList.remove('shake');
+          void chip.offsetWidth;
+          chip.classList.add('shake');
+          fb.innerHTML = `<div class="info-panel err">顺序不对！当前需要的是第 ${step + 1} 阶段（提示：${expected.sub}）。</div>`;
+        }
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 关卡 4：启真湖·校友林 —— 蓝蝴蝶与大斑蝶生态观察
+  // -------------------------------------------------------------------------
+  function buildLevel4ButterflyEco() {
+    let crop = 'bt';      // 'normal' | 'bt'
+    let pollen = 'high';  // 'high' | 'natural'
+    let tick4 = 0;
+    let raf4 = null;
+
+    modalBody.innerHTML = `
+      <div class="info-panel">
+        1999 年《Nature》“大斑蝶事件”曾引发热议，随后 6 篇权威 <strong>PNAS</strong> 论文做了田间澄清。请切换下方条件，找到<strong>既能防玉米螟、又保护蓝蝴蝶</strong>的真实田间状态：
+      </div>
+      <div class="scene-canvas-wrap">
+        <canvas id="ecoCanvas" width="240" height="110"></canvas>
+      </div>
+      <div class="toggle-group">
+        <div class="toggle-card">
+          <div class="t-title">① 玉米品种</div>
+          <div class="btn-row">
+            <button id="btnCropNorm" class="px-btn ghost" style="padding:6px; font-size:12px;">常规玉米</button>
+            <button id="btnCropBt" class="px-btn" style="padding:6px; font-size:12px;">Bt 抗虫</button>
+          </div>
+        </div>
+        <div class="toggle-card">
+          <div class="t-title">② 花粉浓度环境</div>
+          <div class="btn-row">
+            <button id="btnPolHigh" class="px-btn red" style="padding:6px; font-size:12px;">实验室超高</button>
+            <button id="btnPolNat" class="px-btn ghost" style="padding:6px; font-size:12px;">田间自然</button>
+          </div>
+        </div>
+      </div>
+      <div id="l4Status" class="info-panel err"></div>
+      <button id="btnSubmitEco" class="px-btn gold" disabled>提交田间生态结论并领徽章</button>
+    `;
+
+    const ec = document.getElementById('ecoCanvas');
+    const ectx = ec.getContext('2d');
+    ectx.imageSmoothingEnabled = false;
+
+    function syncEcoUI() {
+      const btnN = document.getElementById('btnCropNorm');
+      const btnB = document.getElementById('btnCropBt');
+      const btnH = document.getElementById('btnPolHigh');
+      const btnNat = document.getElementById('btnPolNat');
+      const stBox = document.getElementById('l4Status');
+      const submitBtn = document.getElementById('btnSubmitEco');
+
+      btnN.className = crop === 'normal' ? 'px-btn' : 'px-btn ghost';
+      btnB.className = crop === 'bt' ? 'px-btn green' : 'px-btn ghost';
+      btnH.className = pollen === 'high' ? 'px-btn red' : 'px-btn ghost';
+      btnNat.className = pollen === 'natural' ? 'px-btn green' : 'px-btn ghost';
+
+      if (crop === 'bt' && pollen === 'natural') {
+        stBox.className = 'info-panel ok';
+        stBox.innerHTML = '<strong>真实田间生态达成！</strong>6 篇 PNAS 论文证实：田间自然花粉浓度下，Bt 玉米精准防控玉米螟，对非靶标大斑蝶风险极低。';
+        submitBtn.disabled = false;
+      } else if (crop === 'bt' && pollen === 'high') {
+        stBox.className = 'info-panel err';
+        stBox.innerHTML = '<strong>实验室极端高剂量：</strong>强制给幼虫喂食超高浓度花粉会造成伤害，但这不符合大田真实暴露水平——请切换到“田间自然”试试！';
+        submitBtn.disabled = true;
+      } else {
+        stBox.className = 'info-panel gold';
+        stBox.innerHTML = '<strong>常规玉米：</strong>玉米螟正在啃食玉米叶！请同时开启“Bt 抗虫”与“田间自然”观察对比。';
+        submitBtn.disabled = true;
+      }
+    }
+
+    function drawEco() {
+      tick4++;
+      ectx.fillStyle = pollen === 'high' ? '#3d2e0b' : '#0b2b4c';
+      ectx.fillRect(0, 0, 240, 110);
+      // 土壤与玉米植株
+      ectx.fillStyle = '#3f2c1b';
+      ectx.fillRect(0, 88, 240, 22);
+      for (let x = 14; x < 230; x += 32) {
+        ectx.fillStyle = '#15803d';
+        ectx.fillRect(x + 6, 50, 4, 38);
+        ectx.fillStyle = '#22c55e';
+        ectx.fillRect(x, 58, 16, 4);
+        ectx.fillRect(x + 2, 70, 14, 4);
+        ectx.fillStyle = '#facc15';
+        ectx.fillRect(x + 10, 62, 4, 9); // 玉米棒
+      }
+      // 花粉粒子
+      const pCount = pollen === 'high' ? 42 : 6;
+      ectx.fillStyle = pollen === 'high' ? '#fde047' : 'rgba(253,224,71,0.55)';
+      for (let i = 0; i < pCount; i++) {
+        const px = (i * 37 + tick4 * (pollen === 'high' ? 2 : 1)) % 240;
+        const py = (i * 19 + Math.floor(tick4 * 0.7)) % 88;
+        ectx.fillRect(px, py, 2, 2);
+      }
+      // 玉米螟害虫（常规玉米时肆虐，Bt 玉米时消失）
+      if (crop === 'normal') {
+        for (let i = 0; i < 4; i++) {
+          const cx = 24 + i * 56 + Math.round(Math.sin(tick4 * 0.1 + i) * 6);
+          ectx.fillStyle = '#fca5a5';
+          ectx.fillRect(cx, 66, 9, 4);
+          ectx.fillStyle = '#7f1d1d';
+          ectx.fillRect(cx + 7, 66, 2, 4);
+        }
+      } else {
+        ectx.fillStyle = '#86efac';
+        ectx.font = 'bold 9px monospace';
+        ectx.fillText('Bt 防控生效 ✓', 8, 16);
+      }
+      // 像素蓝蝴蝶状态
+      const bx = 120 + Math.round(Math.sin(tick4 * 0.05) * 52);
+      const by = pollen === 'high' ? 44 + (tick4 % 6 < 3 ? 1 : -1) : 28 + Math.round(Math.cos(tick4 * 0.08) * 7);
+      drawPixelButterfly(ectx, bx, by, 1.8, Math.floor(tick4 / (pollen === 'high' ? 18 : 6)));
+      if (pollen === 'high') {
+        ectx.fillStyle = '#f87171';
+        ectx.font = 'bold 10px monospace';
+        ectx.fillText('花粉过载!', bx - 22, by - 14);
+      }
+      raf4 = requestAnimationFrame(drawEco);
+    }
+
+    document.getElementById('btnCropNorm').addEventListener('click', () => { crop = 'normal'; SFX.click(); syncEcoUI(); });
+    document.getElementById('btnCropBt').addEventListener('click', () => { crop = 'bt'; SFX.click(); syncEcoUI(); });
+    document.getElementById('btnPolHigh').addEventListener('click', () => { pollen = 'high'; SFX.click(); syncEcoUI(); });
+    document.getElementById('btnPolNat').addEventListener('click', () => { pollen = 'natural'; SFX.click(); syncEcoUI(); });
+    document.getElementById('btnSubmitEco').addEventListener('click', () => {
+      markStationComplete(3, '获得<strong>【蓝蝴蝶生态徽章】</strong>！海报的蓝蝴蝶正寓意着现代生物育种始终守护非靶标生态安全。');
+      closeModal();
+    });
+
+    syncEcoUI();
+    drawEco();
+    activeModalCleanup = () => cancelAnimationFrame(raf4);
+  }
+
+  // -------------------------------------------------------------------------
+  // 关卡 5：图书馆·东教 —— 5 大类目录强制标识终极认证
+  // -------------------------------------------------------------------------
+  function drawCropPixel(canvas, id) {
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 20, 20);
+    const fill = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+    if (id === 'soy') { // 大豆
+      fill('#16a34a', 3, 7, 14, 6); fill('#fde047', 5, 8, 3, 4); fill('#fde047', 11, 8, 3, 4);
+    } else if (id === 'corn') { // 玉米
+      fill('#22c55e', 5, 11, 10, 7); fill('#facc15', 7, 3, 6, 12);
+    } else if (id === 'rape') { // 油菜
+      fill('#15803d', 9, 9, 2, 9); fill('#facc15', 6, 3, 8, 7); fill('#fef08a', 8, 5, 4, 3);
+    } else if (id === 'cotton') { // 棉花
+      fill('#78350f', 8, 12, 4, 6); fill('#f8fafc', 5, 4, 10, 9); fill('#e2e8f0', 7, 6, 6, 5);
+    } else if (id === 'tomato') { // 番茄
+      fill('#ef4444', 4, 6, 12, 11); fill('#fca5a5', 6, 8, 3, 3); fill('#22c55e', 8, 3, 4, 3);
+    } else if (id === 'cherry') { // 圣女果
+      fill('#f87171', 4, 10, 5, 5); fill('#ef4444', 10, 8, 5, 5); fill('#22c55e', 6, 7, 7, 2);
+    } else if (id === 'pepper') { // 彩椒
+      fill('#f97316', 5, 6, 10, 11); fill('#fdba74', 7, 8, 3, 6); fill('#16a34a', 8, 3, 4, 3);
+    } else if (id === 'yam') { // 紫薯
+      fill('#7e22ce', 4, 7, 12, 8); fill('#c084fc', 6, 9, 6, 3);
+    }
+  }
+
+  function buildLevel5CatalogQuiz() {
+    const crops = [
+      { id: 'soy', name: '大豆', required: true },
+      { id: 'cherry', name: '圣女果', required: false },
+      { id: 'corn', name: '玉米', required: true },
+      { id: 'pepper', name: '彩椒', required: false },
+      { id: 'rape', name: '油菜', required: true },
+      { id: 'yam', name: '紫薯', required: false },
+      { id: 'cotton', name: '棉花', required: true },
+      { id: 'tomato', name: '番茄', required: true }
+    ];
+    const picked = new Set();
+
+    modalBody.innerHTML = `
+      <div class="info-panel">
+        终极考题：请精准勾选我国实施<strong>目录强制标识的全部 5 大类</strong>农业转基因生物（多选或漏选都过不了哦！）：
+      </div>
+      <div class="crop-grid" id="cropGrid">
+        ${crops.map((cr) => `
+          <div class="crop-card" data-id="${cr.id}">
+            <canvas id="crop-${cr.id}" width="20" height="20"></canvas>
+            <span>${cr.name}</span>
+          </div>
+        `).join('')}
+      </div>
+      <button id="btnCheckCrops" class="px-btn gold" style="width:100%;">提交 5 大类强制标识清单</button>
+      <div id="l5Fb"></div>
+    `;
+
+    crops.forEach((cr) => drawCropPixel(document.getElementById(`crop-${cr.id}`), cr.id));
+
+    document.querySelectorAll('#cropGrid .crop-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const cid = card.dataset.id;
+        SFX.click();
+        if (picked.has(cid)) {
+          picked.delete(cid);
+          card.classList.remove('selected');
+        } else {
+          picked.add(cid);
+          card.classList.add('selected');
+        }
+      });
+    });
+
+    document.getElementById('btnCheckCrops').addEventListener('click', () => {
+      const fb = document.getElementById('l5Fb');
+      const reqIds = crops.filter((c) => c.required).map((c) => c.id);
+      const wrongPicked = [...picked].filter((id) => !reqIds.includes(id));
+      const missing = reqIds.filter((id) => !picked.has(id));
+
+      if (wrongPicked.length === 0 && missing.length === 0) {
+        SFX.ok();
+        fb.innerHTML = `
+          <div class="info-panel ok">🎉 全部精准命中！我国定性按目录强制标识 5 大类 17 种：<strong>大豆、玉米、油菜、棉花、番茄</strong>。</div>
+          <button id="l5Done" class="px-btn gold" style="width:100%; margin-top:8px;">🏅 领取【权威名录徽章】</button>
+        `;
+        document.getElementById('l5Done').addEventListener('click', () => {
+          markStationComplete(4, '获得<strong>【权威名录徽章】</strong>！你已集齐全部 5 枚生物安全徽章！');
+          closeModal();
+        });
+      } else {
+        SFX.err();
+        let tip = '';
+        if (wrongPicked.length > 0) {
+          tip += '圣女果、彩椒、紫薯都是传统杂交或自然选育，不属于转基因！';
+        }
+        if (missing.includes('tomato')) {
+          tip += ' 别漏掉最容易被忘的第 5 大类「番茄」哦！';
+        } else if (missing.length > 0) {
+          tip += ` 还漏选了 ${missing.length} 类法定强制标识作物。`;
+        }
+        fb.innerHTML = `<div class="info-panel err">${tip}</div>`;
+      }
+    });
+  }
+
+  // =========================================================================
+  // 7. 通关证书生成（高清可保存 PNG + 农业农村部官网直达）
+  // =========================================================================
+  function openCertificateModal() {
+    SFX.win();
+    modalTitle.textContent = '🏆 紫金港生物安全理性认证';
+    modalSub.textContent = '全 5 关通关 · 浙江大学《生物安全》120 班第 5 组';
+    modalBody.innerHTML = `
+      <canvas id="certCanvas" class="cert-preview" width="720" height="940"></canvas>
+      <div class="btn-row">
+        <button id="btnDownloadCert" class="px-btn gold">💾 保存认证卡</button>
+        <a class="px-btn green" href="http://www.moa.gov.cn/ztzl/zjyqwgz/" target="_blank" rel="noopener">🌐 农业农村部名录</a>
+      </div>
+      <button id="btnReplayFromCert" class="px-btn ghost" style="width:100%;">↺ 返回紫金港地图</button>
+    `;
+    modalBackdrop.classList.add('open');
+    renderCertCanvas();
+
+    document.getElementById('btnDownloadCert').addEventListener('click', () => {
+      SFX.click();
+      const link = document.createElement('a');
+      link.download = '紫金港生物安全理性认证卡.png';
+      link.href = document.getElementById('certCanvas').toDataURL('image/png');
+      link.click();
+    });
+    document.getElementById('btnReplayFromCert').addEventListener('click', closeModal);
+  }
+
+  function renderCertCanvas() {
+    const c = document.getElementById('certCanvas');
+    const ctx = c.getContext('2d');
+    ctx.save();
+    ctx.scale(2, 2);
+    ctx.imageSmoothingEnabled = false;
+    const W = 360, H = 470;
+
+    // 深海蓝渐变背景
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#071426');
+    grad.addColorStop(0.55, '#0f2b52');
+    grad.addColorStop(1, '#08182e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 像素金框
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(10, 10, W - 20, H - 20);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(18, 18, W - 36, H - 36);
+
+    // 顶部像素星光 + 蓝蝴蝶
+    ctx.fillStyle = '#7dd3fc';
+    [[48,46],[310,48],[64,96],[296,92],[180,34]].forEach(([x,y]) => ctx.fillRect(x, y, 3, 3));
+    drawPixelButterfly(ctx, 180, 86, 4.5, 0);
+    drawPixelFly(ctx, 232, 98, 2, 0);
+
+    // 标题
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 21px "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('紫金港生物安全理性认证', 180, 150);
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = 'bold 12px monospace';
+    const secs = state.finishSeconds || 42;
+    const certNo = 'ZJU-GMO-' + String(1000 + (Date.now() % 9000));
+    ctx.fillText(`编号 ${certNo}  ·  通关用时 ${secs} 秒`, 180, 174);
+
+    // 5 枚徽章展示盒
+    ctx.fillStyle = 'rgba(7, 20, 38, 0.72)';
+    ctx.fillRect(28, 194, 304, 76);
+    ctx.strokeStyle = '#2563eb';
+    ctx.strokeRect(28, 194, 304, 76);
+
+    const labels = ['标签明眼', 'Bt快检', '五阶监管', '蓝蝶生态', '权威名录'];
+    const icons = ['🛒', '🧪', '🌾', '🦋', '📜'];
+    labels.forEach((lb, i) => {
+      const bx = 58 + i * 61;
+      ctx.fillStyle = '#422006';
+      ctx.fillRect(bx - 16, 206, 32, 32);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.strokeRect(bx - 16, 206, 32, 32);
+      ctx.font = '16px sans-serif';
+      ctx.fillText(icons[i], bx, 228);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 10.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText(lb, bx, 258);
+    });
+
+    // 核心科普金句卡片
+    ctx.fillStyle = '#123059';
+    ctx.fillRect(28, 288, 304, 96);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(28, 288, 6, 96);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 16px "Microsoft YaHei", sans-serif';
+    ctx.fillText('「标识 ≠ 安不安全」', 180, 318);
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = '13px "Microsoft YaHei", sans-serif';
+    ctx.fillText('只保障消费者的知情权与选择权', 180, 342);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+    ctx.fillText('强制标识 5 大类：大豆·玉米·油菜·棉花·番茄', 180, 368);
+
+    // 底部落款
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '11.5px "Microsoft YaHei", sans-serif';
+    ctx.fillText('求是创新 · 浙江大学《生物安全》通识核心课程', 180, 416);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+    ctx.fillText('120 讨论班 · 第 5 组（白眼果蝇）监制', 180, 438);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 8. 按钮绑定与主循环
+  // =========================================================================
+  document.getElementById('btnStart').addEventListener('click', () => {
+    SFX.ok();
+    state.startTime = Date.now();
+    document.getElementById('splash').classList.add('hidden');
+  });
+
+  document.getElementById('btnSound').addEventListener('click', (e) => {
+    soundOn = !soundOn;
+    e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) SFX.click();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    SFX.click();
+    state.completed.clear();
+    state.finishSeconds = null;
+    state.certShownOnce = false;
+    state.startTime = Date.now();
+    state.player.x = 162; state.player.y = 94;
+    state.player.moving = false;
+    updateHUD();
+    setDialog('已重置探险进度！点击紫金港任意地标重新出发。');
+  });
+
+  document.getElementById('btnOpenCert').addEventListener('click', openCertificateModal);
+
+  function mainLoop() {
+    state.tick++;
+    if (!document.getElementById('splash').classList.contains('hidden')) {
+      drawSplashArt();
+    }
+    renderMap();
+    if (state.tick % 8 === 0) drawAvatar();
+    requestAnimationFrame(mainLoop);
+  }
+
+  updateHUD();
+  drawSplashArt();
+  drawAvatar();
+  mainLoop();
+})();
+</script>
+</body>
+</html>
