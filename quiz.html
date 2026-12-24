@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>转基因安全知识知多少 · 浙大《生物安全》扫码问答</title>
+<style>
+  :root {
+    --bg-deep: #071426;
+    --bg-panel: rgba(13, 33, 61, 0.90);
+    --bg-card: rgba(18, 45, 82, 0.92);
+    --cyan: #38bdf8;
+    --cyan-dim: #0284c7;
+    --gold: #fbbf24;
+    --green: #22c55e;
+    --red: #f87171;
+    --text: #f0f9ff;
+    --muted: #93c5fd;
+    --border: #254b7a;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    background: #040b16;
+    color: var(--text);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace, sans-serif;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background-color: var(--bg-deep);
+    background-image:
+      linear-gradient(180deg, rgba(7, 20, 38, 0.72) 0%, rgba(7, 20, 38, 0.88) 42%, rgba(6, 17, 33, 0.96) 100%),
+      url('./assets/butterfly_bg.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border-left: 3px solid #163258;
+    border-right: 3px solid #163258;
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.16);
+  }
+
+  .px-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--cyan-dim);
+    border: 3px solid #7dd3fc;
+    box-shadow: 0 4px 0 #075985;
+    cursor: pointer;
+    transition: transform 0.06s, box-shadow 0.06s;
+    text-decoration: none;
+  }
+  .px-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #075985;
+  }
+  .px-btn.gold {
+    background: #d97706;
+    border-color: #fde68a;
+    box-shadow: 0 4px 0 #78350f;
+  }
+  .px-btn.gold:active { box-shadow: 0 1px 0 #78350f; }
+  .px-btn.green {
+    background: #16a34a;
+    border-color: #86efac;
+    box-shadow: 0 4px 0 #14532d;
+  }
+  .px-btn.green:active { box-shadow: 0 1px 0 #14532d; }
+  .px-btn.ghost {
+    background: rgba(16, 36, 62, 0.92);
+    border-color: #3b6998;
+    box-shadow: 0 3px 0 #06101f;
+    color: #cbd5e1;
+  }
+  .px-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* 顶部 HUD（与小游戏同款） */
+  .hud-top {
+    padding: 10px 12px 9px;
+    background: linear-gradient(180deg, rgba(11, 31, 59, 0.94) 0%, rgba(9, 24, 46, 0.92) 100%);
+    border-bottom: 3px solid #1e3f6e;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(4px);
+  }
+  .hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-wrap canvas {
+    width: 34px;
+    height: 34px;
+    image-rendering: pixelated;
+    background: #061121;
+    border: 2px solid var(--cyan);
+    flex-shrink: 0;
+  }
+  .title-wrap h1 {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #0284c7;
+  }
+  .title-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .hud-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    background: #132c4f;
+    border: 2px solid #38bdf8;
+    color: #e0f2fe;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 0 #040b16;
+  }
+  .icon-btn:active { transform: translateY(2px); box-shadow: none; }
+
+  /* 徽章与答题进度条 */
+  .badge-bar {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(6, 17, 33, 0.92);
+    border: 2px solid #1d4170;
+    padding: 5px 8px;
+  }
+  .badge-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .badge-slots {
+    display: flex;
+    gap: 6px;
+  }
+  .badge-slot {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #2b4e7c;
+    background: #0c1d36;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    opacity: 0.38;
+    filter: grayscale(1);
+    transition: all 0.25s;
+  }
+  .badge-slot.earned {
+    opacity: 1;
+    filter: none;
+    border-color: var(--gold);
+    background: #422006;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+    animation: popBadge 0.4s ease;
+  }
+  @keyframes popBadge {
+    0% { transform: scale(0.5); }
+    65% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  .progress-wrap {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 10px;
+    background: #061121;
+    border: 2px solid #1f4678;
+    padding: 1px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #fbbf24);
+    transition: width 0.28s ease;
+  }
+  .progress-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 58px;
+    text-align: right;
+  }
+
+  /* 主内容容器 */
+  .main-stage {
+    flex: 1 1 auto;
+    padding: 14px 12px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 启动页卡片 */
+  .hero-card {
+    background: var(--bg-panel);
+    border: 3px solid var(--cyan);
+    box-shadow: 0 6px 0 #040b16;
+    padding: 16px 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: auto 0;
+  }
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--cyan);
+    background: rgba(2, 132, 199, 0.18);
+    border: 1px solid var(--cyan);
+    padding: 3px 10px;
+  }
+  .hero-butterfly-frame {
+    width: 100%;
+    height: 142px;
+    border: 2px solid #2b598f;
+    background-image:
+      linear-gradient(180deg, rgba(7, 20, 38, 0.15) 0%, rgba(7, 20, 38, 0.65) 100%),
+      url('./assets/butterfly_bg.jpg');
+    background-size: cover;
+    background-position: center 42%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 8px 10px;
+  }
+  .hero-butterfly-frame .bf-cap {
+    font-size: 11px;
+    color: #e0f2fe;
+    background: rgba(7, 20, 38, 0.78);
+    border: 1px solid #38bdf8;
+    padding: 2px 7px;
+  }
+  .hero-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 2px 2px 0 #0284c7;
+  }
+  .hero-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #dbeafe;
+  }
+  .hero-badges-preview {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .mini-pill {
+    font-size: 11.5px;
+    background: #0a1d36;
+    border: 2px solid #264d7d;
+    padding: 4px 8px;
+    color: #fde68a;
+  }
+
+  /* 题目卡片 */
+  .q-card {
+    background: var(--bg-panel);
+    border: 3px solid var(--cyan);
+    box-shadow: 0 5px 0 #040b16;
+    padding: 14px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .q-topic {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(217, 119, 6, 0.22);
+    border: 2px solid #d97706;
+    padding: 2px 8px;
+  }
+  .q-badge-hint {
+    font-size: 11px;
+    color: var(--cyan);
+  }
+  .q-stem {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #ffffff;
+  }
+
+  /* 选项列表 */
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(16, 39, 71, 0.94);
+    border: 2px solid #2e5d94;
+    box-shadow: 0 3px 0 #050f1e;
+    padding: 11px 11px;
+    color: #e0f2fe;
+    font-size: 13.5px;
+    line-height: 1.48;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    transition: transform 0.06s, border-color 0.15s;
+  }
+  .opt-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #050f1e;
+  }
+  .opt-key {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    background: #08182e;
+    border: 2px solid #38bdf8;
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+  .opt-btn.correct {
+    background: rgba(12, 54, 34, 0.96);
+    border-color: var(--green);
+    color: #dcfce7;
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--green);
+    border-color: #bbf7d0;
+    color: #052e16;
+  }
+  .opt-btn.wrong {
+    background: rgba(66, 18, 24, 0.96);
+    border-color: var(--red);
+    color: #fee2e2;
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--red);
+    border-color: #fecaca;
+    color: #450a0a;
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  /* 解析面板 */
+  .explain-box {
+    background: #122d52;
+    border-left: 4px solid var(--cyan);
+    padding: 10px 11px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #e0f2fe;
+  }
+  .explain-box.ok {
+    background: #0d3321;
+    border-left-color: var(--green);
+    color: #dcfce7;
+  }
+  .explain-box.err {
+    background: #3b1318;
+    border-left-color: var(--red);
+    color: #fee2e2;
+  }
+
+  /* 结果证书区 */
+  .result-card {
+    background: var(--bg-panel);
+    border: 3px solid var(--gold);
+    box-shadow: 0 6px 0 #040b16;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    text-align: center;
+  }
+  .cert-canvas {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    border: 3px solid var(--gold);
+    display: block;
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-row > * {
+    flex: 1 1 0;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: #93c5fd;
+    padding: 0 12px 14px;
+    opacity: 0.85;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- 顶部 HUD -->
+  <header class="hud-top">
+    <div class="hud-row">
+      <div class="title-wrap">
+        <canvas id="hudButterfly" width="18" height="18"></canvas>
+        <div>
+          <h1>转基因安全 · 知识知多少</h1>
+          <div class="title-sub">浙大《生物安全》120 班第 5 组（白眼果蝇）</div>
+        </div>
+      </div>
+      <div class="hud-actions">
+        <button id="btnSound" class="icon-btn" title="音效开关">🔊</button>
+        <button id="btnRestartTop" class="icon-btn" title="重新答题">↺</button>
+      </div>
+    </div>
+
+    <!-- 同款小游戏 5 枚徽章 -->
+    <div class="badge-bar">
+      <span class="badge-label">点亮徽章 <span id="badgeCount">0</span>/5</span>
+      <div class="badge-slots" id="badgeSlots">
+        <div class="badge-slot" data-id="0" title="标签明眼">🛒</div>
+        <div class="badge-slot" data-id="1" title="Bt快检">🧪</div>
+        <div class="badge-slot" data-id="2" title="五阶监管">🌾</div>
+        <div class="badge-slot" data-id="3" title="蓝蝶生态">🦋</div>
+        <div class="badge-slot" data-id="4" title="权威名录">📜</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-num" id="progressNum">0 / 8 题</div>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- 1. 欢迎页 -->
+    <section id="viewStart" class="hero-card">
+      <div class="hero-tag">BIOSAFETY 2026 · 紫金港科普问答</div>
+      <div class="hero-butterfly-frame">
+        <span class="bf-cap">🦋 非靶标生态保护意象</span>
+        <span class="bf-cap">共 8 题 · 答对 ≥6 题通关</span>
+      </div>
+      <div class="hero-title">转基因安全知识知多少</div>
+      <div class="hero-desc">
+        紧扣海报五大核心模块：<strong>全球实证、四维评估、五阶段监管、强制标识与超市误区</strong>。<br>
+        边答题边点亮小游戏同款 <strong>5 枚生物安全徽章</strong>，通关领取专属像素认证卡！
+      </div>
+      <div class="hero-badges-preview">
+        <span class="mini-pill">🛒 标签明眼</span>
+        <span class="mini-pill">🧪 Bt快检</span>
+        <span class="mini-pill">🌾 五阶监管</span>
+        <span class="mini-pill">🦋 蓝蝶生态</span>
+        <span class="mini-pill">📜 权威名录</span>
+      </div>
+      <button id="btnStartQuiz" class="px-btn gold" style="width:100%; font-size:15.5px; padding:12px;">
+        ▶ 开始 8 题快问快答
+      </button>
+      <a class="px-btn ghost" href="./index.html" style="width:100%; font-size:13px;">
+        🎮 顺便体验《紫金港转基因大冒险》像素小游戏
+      </a>
+    </section>
+
+    <!-- 2. 答题页 -->
+    <section id="viewQuiz" class="q-card hidden">
+      <div class="q-meta">
+        <span class="q-topic" id="qTopic">01 · 主题</span>
+        <span class="q-badge-hint" id="qBadgeHint">对应徽章</span>
+      </div>
+      <div class="q-stem" id="qStem">题干内容</div>
+      <div class="opt-list" id="optList"></div>
+      <div id="explainArea"></div>
+      <button id="btnNext" class="px-btn gold hidden" style="width:100%;">下一题 →</button>
+    </section>
+
+    <!-- 3. 通关/结算页 -->
+    <section id="viewResult" class="result-card hidden">
+      <div id="resultHeadline" style="font-size:18px; font-weight:900; color:#fbbf24;">🏆 恭喜通关！</div>
+      <div id="resultSub" style="font-size:13px; color:#bae6fd;"></div>
+      <canvas id="certCanvas" class="cert-canvas" width="720" height="940"></canvas>
+      <div class="btn-row">
+        <button id="btnSaveCert" class="px-btn gold">💾 保存认证卡</button>
+        <a class="px-btn green" href="./index.html">🎮 玩像素小游戏</a>
+      </div>
+      <button id="btnRetry" class="px-btn ghost" style="width:100%;">↺ 再答一次刷新成绩</button>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    求是创新 · 浙江大学《生物安全》通识核心课程 · 紫金港大食堂文化广场科普展台
+  </footer>
+</div>
+
+<script>
+(() => {
+  // =========================================================================
+  // 1. 8-bit 复古音效引擎（与小游戏完全一致）
+  // =========================================================================
+  let audioCtx = null;
+  let soundOn = true;
+
+  function ensureAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playTone(freq, dur = 0.08, type = 'square', vol = 0.055, delay = 0) {
+    if (!soundOn) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur);
+  }
+
+  const SFX = {
+    click: () => playTone(520, 0.05, 'square', 0.05),
+    ok: () => {
+      playTone(523, 0.08, 'square', 0.055, 0);
+      playTone(659, 0.08, 'square', 0.055, 0.08);
+      playTone(784, 0.14, 'square', 0.055, 0.16);
+    },
+    err: () => {
+      playTone(210, 0.12, 'sawtooth', 0.055, 0);
+      playTone(165, 0.16, 'sawtooth', 0.055, 0.11);
+    },
+    win: () => {
+      [523, 659, 784, 1046, 784, 1046].forEach((f, i) => {
+        playTone(f, i === 5 ? 0.28 : 0.09, 'square', 0.06, i * 0.095);
+      });
+    }
+  };
+
+  // =========================================================================
+  // 2. 像素蓝蝴蝶与白眼果蝇精灵（与小游戏同款）
+  // =========================================================================
+  function drawPixelButterfly(ctx, cx, cy, scale = 1, wingFrame = 0) {
+    const spread = wingFrame % 2 === 0;
+    const rows = spread ? [
+      '..BB.....BB..',
+      '.BCCB...BCCB.',
+      'BCCCCB.BCCCCB',
+      'BCCDCCKBCCDCB',
+      '.BCCC.K.CCCB.',
+      '..BB.CKC.BB..',
+      '.BCBB.K.BBCB.',
+      '.BCCB.K.BCCB.',
+      '..BB.....BB..'
+    ] : [
+      '....BB.BB....',
+      '...BCCKCCB...',
+      '..BCCCKCCCB..',
+      '..BCDCKCDCB..',
+      '...BCCKCCB...',
+      '....BCKCB....',
+      '...BCCKCCB...',
+      '....BB.BB....',
+      '.............'
+    ];
+    const pal = { B: '#0284c7', C: '#38bdf8', D: '#e0f2fe', K: '#08172b' };
+    const w = rows[0].length, h = rows.length;
+    const ox = Math.round(cx - (w * scale) / 2);
+    const oy = Math.round(cy - (h * scale) / 2);
+    for (let r = 0; r < h; r++) {
+      for (let c = 0; c < w; c++) {
+        const ch = rows[r][c];
+        if (ch !== '.' && pal[ch]) {
+          ctx.fillStyle = pal[ch];
+          ctx.fillRect(ox + c * scale, oy + r * scale, scale, scale);
+        }
+      }
+    }
+  }
+
+  function drawPixelFly(ctx, cx, cy, scale = 1) {
+    ctx.fillStyle = 'rgba(224,242,254,0.85)';
+    ctx.fillRect(cx - 3 * scale, cy - 2 * scale, 2 * scale, 2 * scale);
+    ctx.fillRect(cx + 1 * scale, cy - 2 * scale, 2 * scale, 2 * scale);
+    ctx.fillStyle = '#92400e';
+    ctx.fillRect(cx - 2 * scale, cy, 4 * scale, 2 * scale);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(cx + 2 * scale, cy, 1 * scale, 1 * scale);
+  }
+
+  // 顶部 HUD 像素蓝蝴蝶动画
+  let hudTick = 0;
+  const hudCanvas = document.getElementById('hudButterfly');
+  const hctx = hudCanvas.getContext('2d');
+  hctx.imageSmoothingEnabled = false;
+  function animateHud() {
+    hudTick++;
+    if (hudTick % 14 === 0) {
+      hctx.clearRect(0, 0, 18, 18);
+      drawPixelButterfly(hctx, 9, 9, 1, Math.floor(hudTick / 14));
+    }
+    requestAnimationFrame(animateHud);
+  }
+  drawPixelButterfly(hctx, 9, 9, 1, 0);
+  animateHud();
+
+  // =========================================================================
+  // 3. 完整 8 道题库（与海报 5 大模块及小游戏 5 枚徽章联动）
+  // 徽章映射：0=🛒标签明眼, 1=🧪Bt快检, 2=🌾五阶监管, 3=🦋蓝蝶生态, 4=📜权威名录
+  // =========================================================================
+  const BADGE_NAMES = ['🛒 标签明眼', '🧪 Bt快检', '🌾 五阶监管', '🦋 蓝蝶生态', '📜 权威名录'];
+
+  const QUESTIONS = [
+    {
+      topic: '01 · 全球应用与安全实证',
+      badgeId: 3,
+      stem: '根据海报数据，截至 2023 年，全球转基因作物种植面积已达约 2.06 亿公顷、覆盖 70 多个国家。关于“上市后确认食用安全事故”的记录，最准确的是？',
+      options: [
+        '偶有发生，但主要集中在早期品种',
+        '0 起',
+        '仅在发展中国家有零星报告',
+        '无法统计，缺乏国际追踪'
+      ],
+      answer: 1,
+      explain: '规模化商业种植已持续约 30 年，海报标注的上市后确认食用安全事故为 0 起；安全评估并非靠口号，而是靠长期监测与数据支撑。'
+    },
+    {
+      topic: '02 · 四维安全评估体系',
+      badgeId: 3,
+      stem: '海报中提到的“四维安全评估体系”涵盖分子特征、毒理学、致敏性以及营养生态。其中，“实质等同”原则最常用于判断哪一类问题？',
+      options: [
+        '转基因种子是否一定比传统种子发芽率高',
+        '新导入性状是否导致作物整体营养与生态表现出现非预期偏离',
+        '消费者是否必须购买有机认证产品',
+        '基因编辑是否等同于跨物种杂交'
+      ],
+      answer: 1,
+      explain: '评估会对照受体亲本，核查基因位点稳定性、急/慢性毒性与消化、已知过敏原比对，以及营养成分与非靶标生物保护。'
+    },
+    {
+      topic: '03 · 国家五阶段法定监管',
+      badgeId: 2,
+      stem: '在我国转基因生物安全监管中，从实验室走到大田应用需要经过多个阶段。海报里提到的“中间试验”通常对应哪一种做法？',
+      options: [
+        '直接在超市上架销售并收集顾客反馈',
+        '田间隔离小试（海报标注 ≤4 亩）',
+        '取消环境监测，直接进入全国推广',
+        '仅在境外完成全部审批后免检入境'
+      ],
+      answer: 1,
+      explain: '监管遵循“实验研究 → 中间试验 → 环境释放 → 生产性试验 → 安全证书”的递进路径，层层设防。'
+    },
+    {
+      topic: '04 · 目录强制标识（5 大类）',
+      badgeId: 4,
+      stem: '海报列出了我国目录强制标识的 5 大类作物，以下哪一组全部在列？',
+      options: [
+        '大豆、玉米、油菜、棉花、番茄',
+        '小麦、水稻、大豆、玉米、马铃薯',
+        '苹果、香蕉、油菜、棉花、番茄',
+        '茶叶、咖啡、大豆、玉米、花生'
+      ],
+      answer: 0,
+      explain: '记住海报里的 5 大类：大豆、玉米、油菜、棉花、番茄。'
+    },
+    {
+      topic: '05 · 标识的真正含义',
+      badgeId: 0,
+      stem: '看到某款食品包装上写着“加工原料为转基因大豆，但本产品中已不再含有转基因成分”，最正确的理解是？',
+      options: [
+        '厂家在虚假宣传，既然没有成分就不该提转基因',
+        '该产品一定存在食品安全隐患',
+        '标识主要保障知情权与选择权，不等于“不安全”',
+        '精炼加工后就不再受任何法规约束'
+      ],
+      answer: 2,
+      explain: '海报明确指出“标识 ≠ 不安全”；深加工油脂等产品在精炼过程中，外源蛋白或 DNA 往往已难以检出，但依法仍需按规定标识。'
+    },
+    {
+      topic: '06 · 超市误区排查：常见果蔬',
+      badgeId: 0,
+      stem: '逛超市时，圣女果、彩椒、紫薯常被误认作转基因作物。它们在育种背景上更接近以下哪一种？',
+      options: [
+        '全部为转基因商业化主栽品种',
+        '多为传统杂交或自然选育品种',
+        '全部属于自发光前沿转基因植物',
+        '只能在实验室无土栽培中产出'
+      ],
+      answer: 1,
+      explain: '“颜色特别/造型特别”不等于转基因，传统杂交和自然选育同样能产生丰富性状。'
+    },
+    {
+      topic: '07 · 超市误区排查：营销话术',
+      badgeId: 0,
+      stem: '某无转基因品类的商品在包装上醒目地印着“非转基因”，宣称“更安全、更高级”。结合海报的“超市三大常见误区”，这属于？',
+      options: [
+        '国家强制推行的统一加分标签',
+        '科学界公认的营养等级划分',
+        '违规营销 / 误导性宣传',
+        '仅限高校食堂使用的特供标识'
+      ],
+      answer: 2,
+      explain: '无转基因品类标“非转基因”属于违规营销，容易把“知情权标签”偷换成“安全鄙视链”。'
+    },
+    {
+      topic: '08 · 展台互动延伸',
+      badgeId: 1,
+      stem: '如果你在紫金港大食堂文化广场展台体验“Bt 蛋白快检演示”或“真假标签找茬赛”，最能体现《生物安全》通识课核心精神的做法是？',
+      options: [
+        '只看网络短视频结论，跳过检测与法规核对',
+        '用可验证的检测方法与监管逻辑区分谣言和事实',
+        '把所有带“基因”二字的词都归为风险源',
+        '只记住结论，不关心适用范围和前提条件'
+      ],
+      answer: 1,
+      explain: '科学素养的核心在于证据、边界与可验证性——既不盲目恐慌，也不放弃审慎监管。'
+    }
+  ];
+
+  const KEYS = ['A', 'B', 'C', 'D'];
+  const state = {
+    idx: 0,
+    score: 0,
+    answered: false,
+    badges: new Set(),
+    startTime: Date.now(),
+    elapsedSec: 0
+  };
+
+  const viewStart = document.getElementById('viewStart');
+  const viewQuiz = document.getElementById('viewQuiz');
+  const viewResult = document.getElementById('viewResult');
+
+  function updateHudProgress(doneCount) {
+    document.getElementById('badgeCount').textContent = state.badges.size;
+    document.querySelectorAll('.badge-slot').forEach((el) => {
+      el.classList.toggle('earned', state.badges.has(Number(el.dataset.id)));
+    });
+    const pct = Math.round((doneCount / QUESTIONS.length) * 100);
+    document.getElementById('progressFill').style.width = `${pct}%`;
+    document.getElementById('progressNum').textContent = `${doneCount} / ${QUESTIONS.length} 题`;
+  }
+
+  function showView(name) {
+    viewStart.classList.toggle('hidden', name !== 'start');
+    viewQuiz.classList.toggle('hidden', name !== 'quiz');
+    viewResult.classList.toggle('hidden', name !== 'result');
+  }
+
+  function startQuiz() {
+    SFX.ok();
+    state.idx = 0;
+    state.score = 0;
+    state.answered = false;
+    state.badges.clear();
+    state.startTime = Date.now();
+    updateHudProgress(0);
+    showView('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[state.idx];
+    state.answered = false;
+    document.getElementById('qTopic').textContent = q.topic;
+    document.getElementById('qBadgeHint').textContent = `点亮 ${BADGE_NAMES[q.badgeId]}`;
+    document.getElementById('qStem').textContent = `${state.idx + 1}. ${q.stem}`;
+    document.getElementById('explainArea').innerHTML = '';
+    const btnNext = document.getElementById('btnNext');
+    btnNext.classList.add('hidden');
+    btnNext.textContent = state.idx < QUESTIONS.length - 1 ? '下一题 →' : '🏆 查看成绩与认证卡';
+
+    const optList = document.getElementById('optList');
+    optList.innerHTML = '';
+    q.options.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-key">${KEYS[i]}</span><span>${optText}</span>`;
+      btn.addEventListener('click', () => handlePick(i));
+      optList.appendChild(btn);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handlePick(pickIdx) {
+    if (state.answered) return;
+    state.answered = true;
+    const q = QUESTIONS[state.idx];
+    const buttons = document.querySelectorAll('#optList .opt-btn');
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.answer) b.classList.add('correct');
+      else if (i === pickIdx && pickIdx !== q.answer) b.classList.add('wrong');
+    });
+
+    const isRight = pickIdx === q.answer;
+    if (isRight) {
+      state.score++;
+      state.badges.add(q.badgeId);
+      SFX.ok();
+    } else {
+      SFX.err();
+    }
+    updateHudProgress(state.idx + 1);
+
+    const explainArea = document.getElementById('explainArea');
+    explainArea.innerHTML = `
+      <div class="explain-box ${isRight ? 'ok' : 'err'}">
+        <strong>${isRight ? '✓ 回答正确！' : `✕ 回答有误（正确答案：${KEYS[q.answer]}）`}</strong><br>
+        ${q.explain}
+      </div>
+    `;
+    document.getElementById('btnNext').classList.remove('hidden');
+  }
+
+  document.getElementById('btnNext').addEventListener('click', () => {
+    SFX.click();
+    if (state.idx < QUESTIONS.length - 1) {
+      state.idx++;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  });
+
+  // =========================================================================
+  // 4. 结算与 2x 高清认证卡绘制（答对 >=6 题算通关）
+  // =========================================================================
+  function finishQuiz() {
+    state.elapsedSec = Math.max(5, Math.round((Date.now() - state.startTime) / 1000));
+    const passed = state.score >= 6;
+    if (passed) SFX.win();
+    else SFX.click();
+
+    document.getElementById('resultHeadline').textContent =
+      passed ? `🏆 恭喜通关！答对 ${state.score} / 8 题` : `📘 已完成作答：答对 ${state.score} / 8 题`;
+    document.getElementById('resultHeadline').style.color = passed ? '#fbbf24' : '#38bdf8';
+    document.getElementById('resultSub').textContent = passed
+      ? `点亮 ${state.badges.size}/5 枚生物安全徽章 · 用时 ${state.elapsedSec} 秒（达到 ≥6 题展台通关线！）`
+      : `距离 6 题展台通关线还差 ${6 - state.score} 题，回顾解析再挑战一次吧！`;
+
+    showView('result');
+    renderQuizCert(passed);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderQuizCert(passed) {
+    const c = document.getElementById('certCanvas');
+    const ctx = c.getContext('2d');
+    ctx.save();
+    ctx.scale(2, 2);
+    ctx.imageSmoothingEnabled = false;
+    const W = 360, H = 470;
+
+    // 背景渐变
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#071426');
+    grad.addColorStop(0.55, '#0f2b52');
+    grad.addColorStop(1, '#08182e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 像素金/蓝边框
+    ctx.strokeStyle = passed ? '#fbbf24' : '#38bdf8';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(10, 10, W - 20, H - 20);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(18, 18, W - 36, H - 36);
+
+    // 星光 + 像素蓝蝴蝶 + 白眼果蝇
+    ctx.fillStyle = '#7dd3fc';
+    [[48,46],[310,48],[64,96],[296,92],[180,34]].forEach(([x,y]) => ctx.fillRect(x, y, 3, 3));
+    drawPixelButterfly(ctx, 180, 82, 4.5, 0);
+    drawPixelFly(ctx, 232, 94, 2);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = passed ? '#fbbf24' : '#7dd3fc';
+    ctx.font = 'bold 20px "Microsoft YaHei", sans-serif';
+    ctx.fillText(passed ? '转基因安全问答 · 通关认证' : '转基因安全问答 · 成绩单', 180, 144);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 16px "Microsoft YaHei", sans-serif';
+    const rank = state.score === 8 ? '满分理性科普达人' : state.score >= 6 ? '生物安全通关观察员' : '科普探索新人';
+    ctx.fillText(`得分 ${state.score} / 8  ·  ${rank}`, 180, 170);
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = 'bold 11.5px monospace';
+    const certNo = 'ZJU-QUIZ-' + String(1000 + (Date.now() % 9000));
+    ctx.fillText(`编号 ${certNo}  ·  用时 ${state.elapsedSec} 秒`, 180, 192);
+
+    // 5 枚小游戏同款徽章框
+    ctx.fillStyle = 'rgba(7, 20, 38, 0.75)';
+    ctx.fillRect(28, 208, 304, 76);
+    ctx.strokeStyle = '#2563eb';
+    ctx.strokeRect(28, 208, 304, 76);
+
+    const labels = ['标签明眼', 'Bt快检', '五阶监管', '蓝蝶生态', '权威名录'];
+    const icons = ['🛒', '🧪', '🌾', '🦋', '📜'];
+    labels.forEach((lb, i) => {
+      const bx = 58 + i * 61;
+      const got = state.badges.has(i);
+      ctx.fillStyle = got ? '#422006' : '#0b1c34';
+      ctx.fillRect(bx - 16, 220, 32, 32);
+      ctx.strokeStyle = got ? '#fbbf24' : '#2b4e7c';
+      ctx.strokeRect(bx - 16, 220, 32, 32);
+      ctx.globalAlpha = got ? 1.0 : 0.28;
+      ctx.font = '16px sans-serif';
+      ctx.fillText(icons[i], bx, 242);
+      ctx.globalAlpha = 1.0;
+      ctx.fillStyle = got ? '#fef08a' : '#64748b';
+      ctx.font = 'bold 10.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText(lb, bx, 272);
+    });
+
+    // 金句区
+    ctx.fillStyle = '#123059';
+    ctx.fillRect(28, 300, 304, 88);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(28, 300, 6, 88);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 15px "Microsoft YaHei", sans-serif';
+    ctx.fillText('「以证据与监管逻辑区分谣言和事实」', 180, 330);
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = '12.5px "Microsoft YaHei", sans-serif';
+    ctx.fillText('标识 ≠ 安不安全 · 保障知情权与选择权', 180, 354);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 11.5px "Microsoft YaHei", sans-serif';
+    ctx.fillText('强制标识 5 大类：大豆·玉米·油菜·棉花·番茄', 180, 376);
+
+    // 底部落款
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '11.5px "Microsoft YaHei", sans-serif';
+    ctx.fillText('求是创新 · 浙江大学《生物安全》通识核心课程', 180, 418);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+    ctx.fillText('120 讨论班 · 第 5 组（白眼果蝇）监制', 180, 440);
+    ctx.restore();
+  }
+
+  // 按钮绑定
+  document.getElementById('btnStartQuiz').addEventListener('click', startQuiz);
+  document.getElementById('btnRetry').addEventListener('click', startQuiz);
+  document.getElementById('btnRestartTop').addEventListener('click', () => {
+    SFX.click();
+    state.badges.clear();
+    updateHudProgress(0);
+    showView('start');
+  });
+  document.getElementById('btnSound').addEventListener('click', (e) => {
+    soundOn = !soundOn;
+    e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) SFX.click();
+  });
+  document.getElementById('btnSaveCert').addEventListener('click', () => {
+    SFX.click();
+    const link = document.createElement('a');
+    link.download = '转基因安全知识问答认证卡.png';
+    link.href = document.getElementById('certCanvas').toDataURL('image/png');
+    link.click();
+  });
+
+  updateHudProgress(0);
+})();
+</script>
+</body>
+</html>
